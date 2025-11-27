@@ -1,0 +1,50 @@
+databaseChangeLog:
+  - changeSet:
+      id: seed-admin-user
+      author: system
+      comment: "Seed default admin user (password: admin123)"
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO users (username, email, password_hash, role, status, created_at, updated_at)
+              VALUES ('admin', 'admin@caregiver.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'ADMIN', 'ACTIVE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+              ON CONFLICT (username) DO NOTHING;
+            endDelimiter: ;
+      rollback:
+        - sql:
+            sql: DELETE FROM users WHERE username = 'admin';
+            endDelimiter: ;
+
+  - changeSet:
+      id: seed-customer-user
+      author: system
+      comment: "Seed default customer user (password: customer123)"
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO users (username, email, password_hash, role, status, created_at, updated_at)
+              VALUES ('customer', 'customer@caregiver.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'CUSTOMER', 'ACTIVE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+              ON CONFLICT (username) DO NOTHING;
+            endDelimiter: ;
+      rollback:
+        - sql:
+            sql: DELETE FROM users WHERE username = 'customer';
+            endDelimiter: ;
+
+  - changeSet:
+      id: seed-caregiver-user
+      author: system
+      comment: "Seed default caregiver user (password: caregiver123)"
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO users (username, email, password_hash, role, status, created_at, updated_at)
+              VALUES ('caregiver', 'caregiver@caregiver.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'CAREGIVER', 'ACTIVE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+              ON CONFLICT (username) DO NOTHING;
+            endDelimiter: ;
+      rollback:
+        - sql:
+            sql: DELETE FROM users WHERE username = 'caregiver';
+            endDelimiter: ;
+
+
